@@ -42,7 +42,7 @@ local -A _punctuation_map=(
 autoload -Uz pinyin-convert
 
 # unix file names can contain '\n', so use '\0' to separate them
-local IFS=$'\0' suffix='' file result k v
+local IFS=$'\0' suffix='' file result k v form
 local -a files
 if [ "$words[1]" = cd ] ; then
   suffix=/
@@ -56,10 +56,12 @@ for file in $(print -nN ${1:h}/*"$suffix"); do
       result="${result//$k/$v}"
     done
     pinyin-convert $result
-    result=$reply
-  fi
-  if [[ $result == $1* ]]; then
-    files+=(${(q)file})
+    for form in ${(s. .)reply}; do
+      if [[ $form == $1* ]]; then
+        files+=(${(q)file})
+        break
+      fi
+    done
   fi
 done
 reply=($files)

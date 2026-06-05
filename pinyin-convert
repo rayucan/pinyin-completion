@@ -1,28 +1,33 @@
-local tone result
-local -a results
+	local tone abbr full
+	local -a results
 
-if ! command -v zpinyin &>/dev/null; then
-  local -a nix_shell
-  if (( $+commands[nix] )); then
-    nix_shell=(nix-shell ../shell.nix --pure --run)
-  fi
-  zmodload zi/pinyin &&
-    zpinyin setDictionaryPath "$($nix_shell pkg-config --variable=dictdir cpp-pinyin)"
-  if ! command -v zpinyin &>/dev/null && command -v pypinyin &>/dev/null; then
-    reply=$(pypinyin -fslug -sz -p= "$1") &&
-    return
-  fi
-fi
+	if ! command -v zpinyin &>/dev/null; then
+	  local -a nix_shell
+	  if (( $+commands[nix] )); then
+	    nix_shell=(nix-shell ../shell.nix --pure --run)
+	  fi
+	  zmodload zi/pinyin &&
+	    zpinyin setDictionaryPath "$($nix_shell pkg-config --variable=dictdir cpp-pinyin)"
+	  if ! command -v zpinyin &>/dev/null && command -v pypinyin &>/dev/null; then
+	    reply=$(pypinyin -fslug -sz -p= "$1") &&
+	    return
+	  fi
+	fi
 
-zpinyin hanziToPinyin $1 reply
-results=(${(s. .)reply})
-reply=
-for result in $results; do
-  tone=${result[-1]}
-  if [[ $tone == 1 || $tone == 2 || $tone == 3 || $tone == 4 ]]; then
-    result="${result[1]}"
-  fi
-  reply="$reply$result"
-done
+	zpinyin hanziToPinyin $1 reply
+	results=(${(s. .)reply})
+	abbr=
+	full=
+	for result in $results; do
+	  tone=${result[-1]}
+	  if [[ $tone == 1 || $tone == 2 || $tone == 3 || $tone == 4 ]]; then
+	    abbr="$abbr${result[1]}"
+	    full="$full${result[1,-2]}"
+	  else
+	    abbr="$abbr$result"
+	    full="$full$result"
+	  fi
+	done
+	reply="$abbr $full"
 
-# ex: filetype=zsh
+	# ex: filetype=zsh

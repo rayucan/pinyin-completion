@@ -82,21 +82,21 @@ ANSI_OBJ=._foo_
 	$(AWK) -f $(sdir_src)/makepro.awk $< $(subdir) > $@
 
 .cc$(ANSI@U@OBJ):
-	$(COMPILE) -o $@ $<
+	$(COMPILE) $(CXXFLAGS) -o $@ $<
 	@rm -f $(dir_src)/stamp-modobjs
 
 .cc$(KNR@U@OBJ):
 	@ANSI2KNR@ $< > $@.cc
-	$(COMPILE) -o $@ $@.cc
+	$(COMPILE) $(CXXFLAGS) -o $@ $@.cc
 	rm -f $@.cc
 	@rm -f $(dir_src)/stamp-modobjs
 
 .cc.$(ANSI@U@OBJ):
-	$(DLCOMPILE) -o $@ $<
+	$(DLCOMPILE) $(CXXFLAGS) -o $@ $<
 
 .cc.$(KNR@U@OBJ):
 	@ANSI2KNR@ $< > $@.cc
-	$(DLCOMPILE) -o $@ $@.cc
+	$(DLCOMPILE) $(CXXFLAGS) -o $@ $@.cc
 	rm -f $@.cc
 
 .cc.syms:
