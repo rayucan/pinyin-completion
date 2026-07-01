@@ -17,12 +17,12 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           repository: molovo/revolver
           path: revolver
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: zunit-zsh/zunit
           path: zunit
