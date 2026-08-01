@@ -26,7 +26,7 @@ jobs:
         with:
           repository: zunit-zsh/zunit
           path: zunit
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{env.python-version}}
           cache: ${{env.cache}}
